@@ -3,11 +3,10 @@ import { CommonModule } from '@angular/common';
 import { interval, take, map } from 'rxjs';
 
 @Component({
-  selector: 'app-loader',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './loader.component.html',
-  styleUrls: ['./loader.component.scss']
+    selector: 'app-loader',
+    imports: [CommonModule],
+    templateUrl: './loader.component.html',
+    styleUrls: ['./loader.component.scss']
 })
 export class LoaderComponent {
 

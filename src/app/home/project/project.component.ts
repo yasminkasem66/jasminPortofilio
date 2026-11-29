@@ -3,9 +3,10 @@ import { OwlOptions } from 'ngx-owl-carousel-o';
 import { LanguageService } from 'src/app/@Appservice/language/language.service';
 
 @Component({
-  selector: 'app-project',
-  templateUrl: './project.component.html',
-  styleUrls: ['./project.component.scss']
+    selector: 'app-project',
+    templateUrl: './project.component.html',
+    styleUrls: ['./project.component.scss'],
+    standalone: false
 })
 export class ProjectComponent implements OnInit {
   injector = inject(Injector);

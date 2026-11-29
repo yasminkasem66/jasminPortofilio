@@ -2,9 +2,10 @@ import { Component, ContentChildren, Input, QueryList, TemplateRef } from "@angu
 import { TabComponent } from "./tab/tab.component";
 
 @Component({
-  selector: "app-tabs-group",
-  templateUrl: "./tabs-group.component.html",
-  styleUrls: ["./tabs-group.component.scss"],
+    selector: "app-tabs-group",
+    templateUrl: "./tabs-group.component.html",
+    styleUrls: ["./tabs-group.component.scss"],
+    standalone: false
 })
 export class TabsGroupComponent {
   @ContentChildren(TabComponent) tabs?: QueryList<TabComponent>;
