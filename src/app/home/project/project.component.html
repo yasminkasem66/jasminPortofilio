@@ -1,59 +1,69 @@
-<section class="px-8 py-12 mx-auto xs:py-10" id="project">
-
-    <h3
-        class="flex items-center justify-start whitespace-nowrap mb-5 w-full text-3xl font-semibold text-[#ccd6f6] font-main after:block after:h-[1px] after:w-[300px] after:bg-[#303c55] after:relative after:inset-0 after:-top-1 after:ms-5">
-        <span class="relative text-xl font-normal me-2 font-code text-main-pink bottom-1">03.</span>
-        {{ "FeatureProjects.Title" | translate }}
+<section class="section" id="project">
+    <h3 class="section-heading" appReveal>
+        <span class="section-number">03.</span>{{ "FeatureProjects.Title" | translate }}
     </h3>
 
-    <div *ngFor="
-      let project of 'FeatureProjects.Projects' | translate;
-      let i = index
-    " class="flex mx-0   gap-4">
+    <ul class="space-y-24 md:space-y-28">
+        @for (project of 'FeatureProjects.Projects' | translate; track project.Title; let even = $even) {
+            <li appReveal class="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-0">
 
-        <owl-carousel-o class="owl-carousel-o" [options]="customOptions"
-            [ngClass]="{'order-1':i%2==0, 'order-2':i%2!=0,}">
-            <ng-container *ngFor="let img of project.imgs">
-                <ng-template carouselSlide [id]="project.Title + img + i">
-                    <div #imgContainer class="max-h-80 w-[600px] overflow-auto rounded">
-                        <img class="block w-full   rounded" [src]="img" [alt]="project.Title" />
+                <!-- Screenshots -->
+                <div class="group relative lg:row-start-1"
+                    [ngClass]="even ? 'lg:col-start-1 lg:col-end-8' : 'lg:col-start-6 lg:col-end-13'">
+                    <div class="overflow-hidden rounded-md border border-line bg-surface shadow-card transition-shadow duration-300 group-hover:shadow-card-hover">
+                        <owl-carousel-o [options]="customOptions" class="project-carousel block">
+                            @for (img of project.imgs; track img; let n = $index) {
+                                <ng-template carouselSlide [id]="project.Title + '-' + n">
+                                    <div class="aspect-[16/10] w-full overflow-hidden bg-surface-2">
+                                        <img class="block h-full w-full object-cover object-top" [src]="img"
+                                            [alt]="project.Title + ' screenshot ' + (n + 1)" loading="lazy" />
+                                    </div>
+                                </ng-template>
+                            }
+                        </owl-carousel-o>
                     </div>
-                </ng-template>
-            </ng-container>
-        </owl-carousel-o>
-
-
-        <div [ngClass]="{'lg:-ms-14 -ms-0 order-2':i%2===0, 'lg:-me-14 -me-0 order-1':i%2!==0,}" class="lg:w-1/2 w-full  mt-8">
-            <div class="">
-                <h5 [class.text-end]="i % 2 == 0" [class.text-start]="i % 2 != 0" class="text-3xl text-[#a8b2d1]">
-                    {{ project.Title }}
-                </h5>
-
-                <div
-                    class="shadow-lg transition-all relative z-20 text-black dark:text-[#a8b2d1] p-6 bg-slate-50 dark:bg-[#112240] text-lg rounded">
-                    <p class="mb-0" [innerHTML]="project.Description"></p>
                 </div>
-                <ul [class.justify-end]="i % 2 == 0" [class.justify-start]="i % 2 != 0"
-                    class="relative z-10 flex flex-wrap p-0 mt-6 mb-3 me-0">
-                    <li *ngFor="let technology of project.Technologies"
-                        class="text-sm ms-4 text-main-pink whitespace-nowrap">
-                        <span class="pb-4 underline">{{ technology }}</span>
-                    </li>
-                </ul>
-                <div [class.justify-end]="i % 2 == 0" [class.justify-start]="i % 2 != 0"
-                    class="mt-3 flex justify-content-start gap-3">
-                    <a *ngIf="project['ghLink']" style="color: inherit" [href]="project['ghLink']" target="_blank">
-                        <img src="../../../assets/images/github.svg" alt="">
-                    </a>
-                    <a *ngIf="project['demoLink']" style="color: inherit" [href]="project['demoLink']" target="_blank">
-                        <img src="../../../assets/images/externalLink.svg" alt="">
-                    </a>
 
+                <!-- Details -->
+                <div class="relative z-10 lg:row-start-1"
+                    [ngClass]="even ? 'lg:col-start-7 lg:col-end-13 lg:text-end' : 'lg:col-start-1 lg:col-end-7 lg:text-start'">
+                    <p class="mb-1.5 font-code text-[13px] text-accent">{{ 'FeatureProjects.Label' | translate }}</p>
+                    <h4 class="mb-5 font-main text-[clamp(1.5rem,4vw,1.75rem)] font-semibold leading-tight text-heading">
+                        @if (project.demoLink || project.ghLink) {
+                            <a [href]="project.demoLink || project.ghLink" target="_blank" rel="noopener noreferrer"
+                                class="transition-colors hover:text-accent">{{ project.Title }}</a>
+                        } @else {
+                            {{ project.Title }}
+                        }
+                    </h4>
+
+                    <div class="rounded-md border border-line bg-surface p-6 text-[17px] leading-relaxed text-strong shadow-card dark:border-transparent">
+                        <p [innerHTML]="project.Description"></p>
+                    </div>
+
+                    <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-code text-[13px] text-body"
+                        [class.lg:justify-end]="even">
+                        @for (technology of project.Technologies; track $index) {
+                            <li class="whitespace-nowrap">{{ technology }}</li>
+                        }
+                    </ul>
+
+                    <div class="-ms-2 mt-3 flex items-center gap-1" [ngClass]="even ? 'lg:justify-end lg:-me-2' : ''">
+                        @if (project.ghLink) {
+                            <a [href]="project.ghLink" target="_blank" rel="noopener noreferrer" class="icon-link"
+                                [attr.aria-label]="project.Title + ' on GitHub'">
+                                <app-icon name="github" [size]="20" />
+                            </a>
+                        }
+                        @if (project.demoLink) {
+                            <a [href]="project.demoLink" target="_blank" rel="noopener noreferrer" class="icon-link"
+                                [attr.aria-label]="project.Title + ' live demo'">
+                                <app-icon name="external" [size]="21" />
+                            </a>
+                        }
+                    </div>
                 </div>
-            </div>
-        </div>
-
-
-    </div>
-
+            </li>
+        }
+    </ul>
 </section>

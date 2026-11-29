@@ -1,29 +1,32 @@
-<section class="px-8 pt-12 mx-auto xs:pt-10" id='about'>
-    <h3
-        class=" flex items-center justify-start whitespace-nowrap  mb-5 w-full text-3xl font-semibold text-[#ccd6f6] font-main  after:block after:h-[1px] after:w-[300px] after:bg-[#303c55] after:relative after:inset-0 after:-top-1 after:ms-5  ">
-        <span class='relative text-xl font-normal me-2 font-code text-main-pink bottom-1'>01.</span> {{"AboutMe.Title"
-        | translate}}
+<section class="section" id="about" appReveal>
+    <h3 class="section-heading">
+        <span class="section-number">01.</span>{{ "AboutMe.Title" | translate }}
     </h3>
-    <div class="flex flex-col md:flex-row">
-        <div class="self-start mb-4 text-black md:me-52 me-0 dark:text-gray-400">
-            <div class="max-w-lg mt-7">
-                <p *ngFor='let text of "AboutMe.Paragraphs" | translate' [innerHTML]="text" class="">
-                </p>
-                <ul dir="auto" class="grid grid-cols-2 mt-5 list-none text-start place-content-start"
-                    [ngStyle]="{'direction':( languageService.getCurrentLanguage()) == 'en' ?  'ltr' :  'rtl' }">
-                    <li class="relative mb-2 ps-5 text-xs font-code text-gray-400  w-fit
-                            before:content-['_▹'] before:absolute before:inset-0 before:text-main-pink before:text-sm text-start"
-                        [ngStyle]="{'direction':( languageService.getCurrentLanguage()) == 'en' ?  'ltr' :  'rtl' }"
-                        *ngFor='let skill of "AboutMe.Skills" | translate'><span class="underline  pb-[5px]"
-                            [innerHTML]="skill"> </span></li>
-                </ul>
+
+    <div class="grid gap-14 md:grid-cols-[3fr_2fr] md:gap-12">
+        <div class="text-body">
+            <div class="space-y-4 leading-relaxed">
+                @for (text of "AboutMe.Paragraphs" | translate; track $index) {
+                    <p [innerHTML]="text"></p>
+                }
             </div>
+            <ul class="arrow-list mt-6 grid grid-cols-2 gap-x-4 gap-y-2.5 font-code text-[13px] text-body sm:max-w-[400px]">
+                @for (skill of "AboutMe.Skills" | translate; track $index) {
+                    <li><span [innerHTML]="skill"></span></li>
+                }
+            </ul>
         </div>
-        <div class="mt-10 md:mt-4 ">
-            <div
-                class="z-10 grid md:place-items-center place-content-start after:border after:border-main-pink after:block after:relative after:w-[250px] after:h-[250px] after:rounded-md after:bottom-[17rem] after:left-5">
-                <img class="z-50 block text-center rounded" width="250" height="250" src="assets/images/yasmin.jpg"
-                    alt="Yasmin Kasem">
+
+        <div class="mx-auto w-full max-w-[300px] md:mx-0 md:mt-2">
+            <div class="group relative">
+                <!-- offset frame -->
+                <div aria-hidden="true"
+                    class="absolute inset-0 translate-x-4 translate-y-4 rounded-md border-2 border-accent transition-transform duration-300 ease-smooth group-hover:translate-x-3 group-hover:translate-y-3 rtl:-translate-x-4 rtl:group-hover:-translate-x-3">
+                </div>
+                <div class="relative overflow-hidden rounded-md bg-surface shadow-card transition-transform duration-300 ease-smooth group-hover:-translate-x-1 group-hover:-translate-y-1 rtl:group-hover:translate-x-1">
+                    <img class="block aspect-square w-full object-cover"
+                        width="300" height="300" src="assets/images/yasmin.jpg" alt="Yasmin Kasem" />
+                </div>
             </div>
         </div>
     </div>

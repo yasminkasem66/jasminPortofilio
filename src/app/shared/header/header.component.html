@@ -1,107 +1,110 @@
-<nav [@animateMenu] class="bg-white border-gray-200 dark:bg-main-navy font-code py-4 my-1">
-  <div class="sticky flex flex-wrap items-center justify-between">
-    <a href=" " class="flex items-center">
-      <img src="assets/images/logo.png" width="50" />
-      <span class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white" translate="">{{"JASMIN"}}</span>
+<header class="sticky top-0 z-40 w-full transition-[background-color,box-shadow,height] duration-300 ease-smooth"
+  [class.shadow-card]="scrolled && !menuOpen" [ngClass]="scrolled || menuOpen ? 'bg-page/85 backdrop-blur-md' : 'bg-page'">
+  <nav [@animateMenu]
+    class="mx-auto flex w-full items-center justify-between px-6 font-code transition-[height] duration-300 ease-smooth sm:px-10 lg:px-12"
+    [ngClass]="scrolled ? 'h-[70px]' : 'h-[var(--nav-height)]'">
+
+    <!-- Logo -->
+    <a href="#" (click)="goToTop($event)" class="nav-anim group flex items-center gap-2" aria-label="Home">
+      <img src="assets/images/logo.png" width="44" height="44" alt=""
+        class="transition-transform duration-300 ease-smooth group-hover:-rotate-6" />
+      <span class="text-xl font-semibold text-heading transition-colors group-hover:text-accent" translate>{{ "JASMIN" }}</span>
     </a>
-    <button data-collapse-toggle="navbar-default" type="button"
-      class="inline-flex items-center justify-center w-10 h-10 p-2 text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600 me-3"
-      aria-controls="navbar-default" aria-expanded="false">
-      <span class="sr-only">Open main menu</span>
-      <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
-        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-          d="M1 1h15M1 7h15M1 13h15" />
-      </svg>
-    </button>
-    <div class="hidden w-full md:block md:w-auto" id="navbar-default">
-      <ul
-        class="flex flex-col items-center p-4 mt-4 font-medium border border-gray-100 rounded-lg md:p-0 bg-gray-50 md:flex-row md:space-x-8 md:mt-0 md:border-0 md:bg-white dark:bg-main-navy md:dark:bg-main-navy dark:border-gray-700">
-        <li></li>
-        <li>
-          <a (click)="goToSection('about')"
-            class="block py-2 rounded cursor-pointer ps-3 pe-4 text-main-navy dark:text-white md:bg-transparent md:p-0"
-            aria-current="page">
-            <span class="text-main-pink">01.</span>
-            <span class="dark:text-white" translate>{{"Header.Item1" }}</span>
-          </a>
-        </li>
-        <li>
-          <a (click)="goToSection('experience')" class="block py-2 rounded cursor-pointer ps-3 pe-4 text-main-navy dark:text-white md:bg-transparent md:p-0"
-            aria-current="page">
-            <span class="text-main-pink">02.</span>
-            <span class="dark:text-white" translate>{{"Header.Item2" }}</span>
-          </a>
-        </li>
-        <li>
-          <a (click)="goToSection('project')"
-            class="block py-2 rounded cursor-pointer ps-3 pe-4 text-main-navy dark:text-white md:bg-transparent md:p-0"
-            aria-current="page">
-            <span class="text-main-pink">03.</span>
-            <span class="dark:text-white" translate>{{"Header.Item3" }}</span>
-          </a>
-        </li>
-        <li>
-          <a (click)="goToSection('contact')"
-            class="block py-2 rounded cursor-pointer ps-3 pe-4 text-main-navy dark:text-white md:bg-transparent md:p-0"
-            aria-current="page">
-            <span class="text-main-pink">04.</span>
-            <span class="dark:text-white" translate>{{"Header.Item4" }}</span>
-          </a>
-        </li>
-        <li>
-          <button
-            class="relative inline-flex items-center justify-center p-0.5 mr-2 overflow-hidden text-sm font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-main-pink to-pink-500 group-hover:from-main-pink group-hover:to-pink-500 hover:text-white dark:text-white focus:ring-4 focus:outline-none focus:ring-purple-200 dark:focus:ring-purple-800"
-            (click)="downloadCV()">
-            <span
-              class="relative px-5 py-1.5 transition-all ease-in duration-75 bg-white dark:bg-gray-900 rounded-md group-hover:bg-opacity-0"
-              translate>
-              {{"Header.cvBtn"}}
-            </span>
+
+    <!-- Desktop navigation -->
+    <div class="hidden items-center gap-8 lg:flex">
+      <ol class="flex items-center gap-7 text-[13px]">
+        @for (item of navItems; track item.id; let i = $index) {
+          <li class="nav-anim">
+            <a [href]="'#' + item.id" (click)="goToSection(item.id, $event)"
+              class="group flex items-center gap-1.5 py-2 text-heading transition-colors hover:text-accent">
+              <span class="text-accent">0{{ i + 1 }}.</span>
+              <span translate>{{ item.label }}</span>
+            </a>
+          </li>
+        }
+      </ol>
+
+      <div class="nav-anim flex items-center gap-3">
+        <button type="button" class="btn-outline btn-sm" (click)="downloadCV()" translate>{{ "Header.cvBtn" }}</button>
+
+        <!-- Language switcher -->
+        <div class="relative" (click)="$event.stopPropagation()">
+          <button type="button" (click)="langOpen = !langOpen"
+            class="flex h-10 items-center gap-2 rounded-md border border-line bg-surface px-3 text-[13px] text-heading transition-colors hover:border-accent/60"
+            aria-haspopup="listbox" [attr.aria-expanded]="langOpen">
+            <img width="18" height="18" [src]="src" alt="" class="rounded-sm" />
+            <span translate>{{ alt }}</span>
+            <app-icon name="chevron" [size]="14" class="transition-transform duration-200" [class.rotate-180]="langOpen" />
           </button>
-        </li>
-        <li class="my-4 xs:my-0">
-          <!-- test -->
-          <button id="dropdownDefaultButton" data-dropdown-toggle="dropdown"
-            class="text-white bg-[#172a45] hover:bg-[#172a45] focus:ring-4 focus:outline-none focus:ring-[#263345] font-medium rounded-lg text-sm !px-5 !py-2  text-center inline-flex items-center dark:bg-[#172a45] dark:hover:bg-[#172a45] dark:focus:ring-[#172a45]   
-            md:p-0" type="button" [ngStyle]="{'direction':alt == 'English' ?  'ltr' :  'rtl' }">
-            <img width="20px" [src]="src" [alt]="alt">
-            <span class="mx-2" translate >{{alt}}</span>
-            <svg class="w-2.5 h-2.5 ml-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
-              viewBox="0 0 10 6">
-              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="m1 1 4 4 4-4" />
-            </svg>
-          </button>
-          <!-- Dropdown menu -->
-          <div class="" data-dropdown-toggle="dropdown" >
-            <div id="dropdown"
-              class="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 " >
-              <ul class="py-2 text-sm text-gray-700 dark:text-gray-200"  #langMenu aria-labelledby="dropdownDefaultButton">
-                <li (click)='changeLanguage("ar",false)'>
-                  <a routerLink="/"
-                    class="flex items-center justify-between px-3 py-2 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
-                    <img src="../../../assets/images/egypt.svg" class="w-6 h-6" alt="arabic">
-                    <span class="flag-text">{{"arabic" | translate}}</span>
-                  </a>
+          @if (langOpen) {
+            <ul role="listbox"
+              class="animate-fade-in absolute end-0 top-full z-50 mt-2 w-44 overflow-hidden rounded-lg border border-line bg-surface py-1.5 text-sm text-strong shadow-card">
+              @for (lang of languages; track lang.code) {
+                <li role="option" [attr.aria-selected]="languageService.getCurrentLanguage() === lang.code">
+                  <button type="button" (click)="selectLanguage(lang.code)"
+                    class="flex w-full items-center gap-3 px-3.5 py-2 text-start transition-colors hover:bg-surface-2 hover:text-accent"
+                    [class.text-accent]="languageService.getCurrentLanguage() === lang.code">
+                    <img [src]="lang.flag" class="h-5 w-5" alt="" />
+                    <span>{{ lang.label | translate }}</span>
+                  </button>
                 </li>
-                <li (click)='changeLanguage("en",false)'>
-                  <a routerLink="/"
-                    class="flex items-center justify-between px-3 py-2 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
-                    <img src="../../../assets/images/united-states.svg" class="w-6 h-6" alt="english">
-                    <span class="flag-text">{{"english" | translate}}</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <!-- test -->
-        </li>
-        <li (click)="toggleTheme()" class="cursor-pointer">
- 
-          <img src="../../../assets/images/moon.svg" class="w-8 h-8 dark:text-white text-main-navy" alt="">
-        </li>
-    
-      </ul>
+              }
+            </ul>
+          }
+        </div>
+
+        <!-- Theme toggle -->
+        <button type="button" (click)="toggleTheme()"
+          class="flex h-10 w-10 items-center justify-center rounded-md text-accent transition-colors hover:bg-accent/10"
+          [attr.aria-label]="(isDark$ | async) ? 'Switch to light theme' : 'Switch to dark theme'">
+          <app-icon [name]="(isDark$ | async) ? 'sun' : 'moon'" [size]="20" />
+        </button>
+      </div>
     </div>
-  </div>
-</nav>
+
+    <!-- Mobile: theme + menu toggles -->
+    <div class="nav-anim flex items-center gap-1 lg:hidden">
+      <button type="button" (click)="toggleTheme()"
+        class="flex h-11 w-11 items-center justify-center rounded-md text-accent transition-colors hover:bg-accent/10"
+        [attr.aria-label]="(isDark$ | async) ? 'Switch to light theme' : 'Switch to dark theme'">
+        <app-icon [name]="(isDark$ | async) ? 'sun' : 'moon'" [size]="20" />
+      </button>
+      <button type="button" (click)="menuOpen = !menuOpen"
+        class="flex h-11 w-11 items-center justify-center rounded-md text-accent transition-colors hover:bg-accent/10"
+        aria-controls="mobile-menu" [attr.aria-expanded]="menuOpen">
+        <span class="sr-only">{{ menuOpen ? 'Close' : 'Open' }} main menu</span>
+        <app-icon [name]="menuOpen ? 'close' : 'menu'" [size]="26" />
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  @if (menuOpen) {
+    <div id="mobile-menu"
+      class="animate-fade-in max-h-[calc(100vh-var(--nav-height))] overflow-y-auto border-t border-line px-6 pb-8 pt-4 font-code lg:hidden">
+      <ol class="flex flex-col">
+        @for (item of navItems; track item.id; let i = $index) {
+          <li>
+            <a [href]="'#' + item.id" (click)="goToSection(item.id, $event)"
+              class="flex items-center gap-3 border-b border-line/70 py-4 text-base text-heading transition-colors hover:text-accent">
+              <span class="text-sm text-accent">0{{ i + 1 }}.</span>
+              <span translate>{{ item.label }}</span>
+            </a>
+          </li>
+        }
+      </ol>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <button type="button" class="btn-outline btn-sm" (click)="downloadCV()" translate>{{ "Header.cvBtn" }}</button>
+        @for (lang of languages; track lang.code) {
+          <button type="button" (click)="selectLanguage(lang.code)"
+            class="flex h-10 items-center gap-2 rounded-md border px-3 text-[13px] transition-colors"
+            [ngClass]="languageService.getCurrentLanguage() === lang.code ? 'border-accent text-accent' : 'border-line text-strong hover:border-accent/60'">
+            <img [src]="lang.flag" class="h-4 w-4" alt="" />
+            <span>{{ lang.label | translate }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  }
+</header>

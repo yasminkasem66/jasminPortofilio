@@ -14,6 +14,8 @@ import { TabComponent } from './experience/tabs-group/tab/tab.component';
 import { TabsGroupComponent } from './experience/tabs-group/tabs-group.component';
 import { ProjectComponent } from './project/project.component';
 import { CarouselModule } from 'ngx-owl-carousel-o';
+import { RevealDirective } from '../shared/directives/reveal.directive';
+import { IconComponent } from '../shared/icon/icon.component';
 export function createTranslateLoader(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
@@ -33,6 +35,8 @@ export function createTranslateLoader(http: HttpClient) {
     CommonModule,
     HomeRoutingModule,
     CarouselModule,
+    RevealDirective,
+    IconComponent,
     TranslateModule.forChild({
       defaultLanguage: 'en',
       loader: {

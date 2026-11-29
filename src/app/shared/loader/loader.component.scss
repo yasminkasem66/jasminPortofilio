@@ -1,19 +1,11 @@
 .loader {
     border-radius: 50%;
-    border-top: 6px solid #ff64ff;
-    width: 200px;
-    height: 200px;
-    animation: spin2 1s linear infinite;
+    border-top: 4px solid #ff64ff;
+    animation: spin2 1.2s ease-in-out infinite;
 }
 
-@keyframes spin {
-    0% {
-        transform: rotate(0deg);
-    }
-
-    100% {
-        transform: rotate(360deg);
-    }
+.logo-pulse {
+    animation: pulse 1.6s ease-in-out infinite;
 }
 
 @keyframes spin2 {
@@ -31,5 +23,18 @@
 
     100% {
         transform: rotate(0deg);
+    }
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.85;
+        transform: scale(0.96);
     }
 }

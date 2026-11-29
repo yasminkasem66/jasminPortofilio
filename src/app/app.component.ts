@@ -1,5 +1,4 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
 import { ThemeService } from './@Appservice/theme/theme.service';
 
 @Component({
@@ -15,11 +14,12 @@ export class AppComponent implements OnInit {
   darkMode = signal<boolean>(false);
   isLoading: boolean = true;
 
-
   ngOnInit(): void {
+    // Apply the saved theme right away so the page never flashes the wrong one.
+    this.themeService.updateTheme();
     setTimeout(() => {
       this.isLoading = false;
-    }, 4000);
+    }, 2500);
   }
 
   toggleTheme() {

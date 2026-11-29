@@ -1,21 +1,21 @@
-<section class="px-8 pb-12 mx-auto xs:pb-10 jobs" id='experience'>
-     <h3
-        class=" flex items-center justify-start whitespace-nowrap  mb-5 w-full text-3xl font-semibold text-[#ccd6f6] font-main after:block after:h-[1px] after:w-[300px] after:bg-[#303c55] after:relative after:inset-0 after:-top-1 after:ms-5  ">
-        <span class='relative text-xl font-normal me-2 font-code text-main-pink bottom-1 '>02.</span>
-        {{"Experience.Title" | translate}}
+<section class="section" id="experience" appReveal>
+    <h3 class="section-heading">
+        <span class="section-number">02.</span>{{ "Experience.Title" | translate }}
     </h3>
 
     <app-tabs-group>
-        <ng-container *ngFor='let job of "Experience.Jobs" | translate; let i = index' class="text-gray-200">
+        @for (job of "Experience.Jobs" | translate; track $index) {
             <app-tab [title]="job.Tab">
-                <h4 class="font-bold font-code " >{{job.Title}} | <span class="company-tab-content">{{job.Tab}}</span></h4>
-                <h5 class="mb-4">{{job.Date}}</h5>
-                 <p *ngFor='let jobDescriptionParagraph of job.Description; let i = index' class="relative
-                 mb-2 ps-5 text-xs font-code text-gray-400 
-                 before:content-['_▹'] before:absolute before:inset-0 before:text-main-pink before:text-sm"
-                    [innerHTML]="jobDescriptionParagraph | translate"></p>
+                <h4 class="font-main text-[22px] font-medium leading-snug text-heading">
+                    {{ job.Title }} <span class="text-accent">&#64;&nbsp;{{ job.Tab }}</span>
+                </h4>
+                <p class="mb-6 mt-1 font-code text-[13px] text-body">{{ job.Date }}</p>
+                <ul class="arrow-list space-y-3 text-[17px] leading-relaxed text-body">
+                    @for (point of job.Description; track $index) {
+                        <li [innerHTML]="point | translate"></li>
+                    }
+                </ul>
             </app-tab>
-        </ng-container>
+        }
     </app-tabs-group>
-
 </section>

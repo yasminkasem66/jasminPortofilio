@@ -1,19 +1,14 @@
-<section class="flex flex-col items-center justify-center  text-black dark:text-white   px-8 py-12 mx-auto xs:py-10" id='contact'>
-                <h3 class="flex items-center justify-center w-full mb-5 text-xl font-normal whitespace-nowrap text-main-pink ms-1 font-code">
-                    <span class='relative text-xl font-normal me-2 font-code text-main-pink bottom-1 '>05.</span> {{"Contact.Pretitle" | translate}}
-                </h3>
-                <h4 class=" font-main
-                font-semibold md:text-6xl text-4xl text-[#ccd6f6] mb-4
-                
-                ">
-                    {{"Contact.Title" | translate}}
-                </h4>
-            <p class="max-w-2xl mb-4 text-center dark:text-gray-400">
-                {{"Contact.Content" | translate}}
-            </p>
-            <div class="mt-5">
-                <a href="mailto:yasmin.kassem144@gmail.com" target="_blank"  class="py-3 text-xs leading-none no-underline transition-all ease-in bg-transparent border rounded cursor-pointer text-main-pink border-main-pink font-code duration-250 px-7 hover:bg-opacity-10 focus:bg-opacity-10 active:bg-opacity-10 focus:outline-none ">
-                    {{"Contact.Btn" | translate}}
-                </a>
-            </div>
+<section class="section mx-auto flex max-w-[640px] flex-col items-center text-center !pb-32 md:!pb-40" id="contact" appReveal>
+    <h3 class="mb-4 font-code text-base text-accent">
+        <span class="me-1.5">04.</span>{{ "Contact.Pretitle" | translate }}
+    </h3>
+    <h4 class="mb-5 font-main text-[clamp(2.5rem,6vw,3.75rem)] font-semibold leading-tight text-heading">
+        {{ "Contact.Title" | translate }}
+    </h4>
+    <p class="leading-relaxed text-body">
+        {{ "Contact.Content" | translate }}
+    </p>
+    <a href="mailto:yasmin.kassem144@gmail.com" class="btn-outline mt-12 px-8 py-5">
+        {{ "Contact.Btn" | translate }}
+    </a>
 </section>
