@@ -1,6 +1,6 @@
-import { Inject, Injectable, PLATFORM_ID, WritableSignal, signal } from '@angular/core';
+import { Inject, Injectable, PLATFORM_ID, WritableSignal, signal, DOCUMENT } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from '@angular/router';
 import { ThemeService } from '../theme/theme.service';

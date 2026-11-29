@@ -5,8 +5,9 @@ import {
   PLATFORM_ID,
   Renderer2,
   ViewChild,
+  DOCUMENT
 } from '@angular/core';
-import { CommonModule, DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ThemeService } from 'src/app/@Appservice/theme/theme.service';
 import { Router, RouterModule } from '@angular/router';
