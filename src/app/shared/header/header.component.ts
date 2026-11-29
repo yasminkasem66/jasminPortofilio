@@ -10,33 +10,13 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ThemeService } from 'src/app/@Appservice/theme/theme.service';
 import { RouterModule } from '@angular/router';
 import { LanguageService } from 'src/app/@Appservice/language/language.service';
-import {
-  animate,
-  query,
-  stagger,
-  style,
-  transition,
-  trigger,
-} from '@angular/animations';
 import { IconComponent } from '../icon/icon.component';
 
 @Component({
     selector: 'app-header',
     imports: [CommonModule, TranslateModule, RouterModule, IconComponent],
     templateUrl: './header.component.html',
-    styleUrls: ['./header.component.scss'],
-    animations: [
-        trigger('animateMenu', [
-            transition(':enter', [
-                query('.nav-anim', [
-                    style({ opacity: 0, transform: 'translateY(-12px)' }),
-                    stagger(70, [
-                        animate('300ms cubic-bezier(0.645, 0.045, 0.355, 1)', style({ opacity: 1, transform: 'none' })),
-                    ]),
-                ], { optional: true }),
-            ]),
-        ]),
-    ]
+    styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent {
   src: string = 'assets/images/united-states.svg';

@@ -11,7 +11,6 @@ import { FooterComponent } from './shared/footer/footer.component';
 export function createTranslateLoader(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { LoaderComponent } from './shared/loader/loader.component';
  
 @NgModule({ declarations: [
@@ -21,7 +20,6 @@ import { LoaderComponent } from './shared/loader/loader.component';
         AppRoutingModule,
         HeaderComponent,
         FooterComponent,
-        BrowserAnimationsModule,
         TranslateModule.forRoot({
             defaultLanguage: 'en',
             loader: {

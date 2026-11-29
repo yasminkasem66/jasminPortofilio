@@ -1,11 +1,11 @@
 <header class="sticky top-0 z-40 w-full transition-[background-color,box-shadow,height] duration-300 ease-smooth"
   [class.shadow-card]="scrolled && !menuOpen" [ngClass]="scrolled || menuOpen ? 'bg-page/85 backdrop-blur-md' : 'bg-page'">
-  <nav [@animateMenu]
+  <nav
     class="mx-auto flex w-full items-center justify-between px-6 font-code transition-[height] duration-300 ease-smooth sm:px-10 lg:px-12"
     [ngClass]="scrolled ? 'h-[70px]' : 'h-[var(--nav-height)]'">
 
     <!-- Logo -->
-    <a href="#" (click)="goToTop($event)" class="nav-anim group flex items-center gap-2" aria-label="Home">
+    <a href="#" (click)="goToTop($event)" class="enter-down group flex items-center gap-2" style="--i: 0" aria-label="Home">
       <img src="assets/images/logo.png" width="44" height="44" alt=""
         class="transition-transform duration-300 ease-smooth group-hover:-rotate-6" />
       <span class="text-xl font-semibold text-heading transition-colors group-hover:text-accent" translate>{{ "JASMIN" }}</span>
@@ -15,7 +15,7 @@
     <div class="hidden items-center gap-8 lg:flex">
       <ol class="flex items-center gap-7 text-[13px]">
         @for (item of navItems; track item.id; let i = $index) {
-          <li class="nav-anim">
+          <li class="enter-down" [style.--i]="i + 1">
             <a [href]="'#' + item.id" (click)="goToSection(item.id, $event)"
               class="group flex items-center gap-1.5 py-2 text-heading transition-colors hover:text-accent">
               <span class="text-accent">0{{ i + 1 }}.</span>
@@ -25,7 +25,7 @@
         }
       </ol>
 
-      <div class="nav-anim flex items-center gap-3">
+      <div class="enter-down flex items-center gap-3" style="--i: 5">
         <button type="button" class="btn-outline btn-sm" (click)="downloadCV()" translate>{{ "Header.cvBtn" }}</button>
 
         <!-- Language switcher -->
@@ -64,7 +64,7 @@
     </div>
 
     <!-- Mobile: theme + menu toggles -->
-    <div class="nav-anim flex items-center gap-1 lg:hidden">
+    <div class="enter-down flex items-center gap-1 lg:hidden" style="--i: 1">
       <button type="button" (click)="toggleTheme()"
         class="flex h-11 w-11 items-center justify-center rounded-md text-accent transition-colors hover:bg-accent/10"
         [attr.aria-label]="(isDark$ | async) ? 'Switch to light theme' : 'Switch to dark theme'">

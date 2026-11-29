@@ -1,6 +1,6 @@
-<footer id="footer" [@animateMenu]>
+<footer id="footer">
   <!-- Left rail: socials (desktop) -->
-  <div class="footer-anim fixed bottom-0 left-6 z-10 hidden w-10 lg:block xl:left-10" dir="ltr">
+  <div style="--i: 0" class="enter-fade fixed bottom-0 left-6 z-10 hidden w-10 lg:block xl:left-10" dir="ltr">
     <ul class="flex flex-col items-center gap-1 after:mt-4 after:block after:h-24 after:w-px after:bg-body/60">
       @for (link of socials; track link.icon) {
         <li>
@@ -13,7 +13,7 @@
   </div>
 
   <!-- Right rail: email (desktop) -->
-  <div class="footer-anim fixed bottom-0 right-6 z-10 hidden w-10 lg:block xl:right-10" dir="ltr">
+  <div style="--i: 1" class="enter-fade fixed bottom-0 right-6 z-10 hidden w-10 lg:block xl:right-10" dir="ltr">
     <div class="flex flex-col items-center after:mt-5 after:block after:h-24 after:w-px after:bg-body/60">
       <a [href]="'mailto:' + email"
         class="p-2.5 font-code text-xs tracking-[0.15em] text-strong transition-all duration-200 ease-smooth [writing-mode:vertical-rl] hover:-translate-y-0.5 hover:text-accent">
@@ -23,7 +23,7 @@
   </div>
 
   <!-- Bottom -->
-  <div class="footer-anim px-6 pb-8 pt-4 text-center font-code text-xs leading-5">
+  <div class="px-6 pb-8 pt-4 text-center font-code text-xs leading-5">
     <ul class="mb-4 flex items-center justify-center gap-2 lg:hidden" dir="ltr">
       @for (link of socials; track link.icon) {
         <li>

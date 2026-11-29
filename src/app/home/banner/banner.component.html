@@ -1,15 +1,15 @@
-<section [@bannerTrigger]
+<section
   class="section flex min-h-[calc(100svh-var(--nav-height))] flex-col justify-center !py-16 md:!py-20">
-  <h1 class="mb-6 ms-1 font-code text-sm text-accent sm:text-base" translate>{{ "Banner.Pretitle" }}</h1>
-  <h2 class="m-0 font-main text-[clamp(2.75rem,8vw,4.75rem)] font-semibold leading-[1.05] tracking-tight text-heading" translate>
+  <h1 class="enter-up mb-6 ms-1 font-code text-sm text-accent sm:text-base" style="--i: 0" translate>{{ "Banner.Pretitle" }}</h1>
+  <h2 class="enter-up m-0 font-main text-[clamp(2.75rem,8vw,4.75rem)] font-semibold leading-[1.05] tracking-tight text-heading" style="--i: 1" translate>
     {{ "Banner.name" }}
   </h2>
-  <h3 class="mt-2 font-main text-[clamp(1.75rem,5.5vw,3.5rem)] font-semibold leading-[1.1] tracking-tight text-body" translate>
+  <h3 class="enter-up mt-2 font-main text-[clamp(1.75rem,5.5vw,3.5rem)] font-semibold leading-[1.1] tracking-tight text-body" style="--i: 2" translate>
     {{ "Banner.job" }}
   </h3>
   <p [innerHTML]='"Banner.Description" | translate'
-    class="mt-6 max-w-[560px] text-lg leading-relaxed text-body"></p>
-  <div class="mt-12">
+    class="enter-up mt-6 max-w-[560px] text-lg leading-relaxed text-body" style="--i: 3"></p>
+  <div class="enter-up mt-12" style="--i: 4">
     <a href="https://www.linkedin.com/in/yasmin-kasem/" target="_blank" rel="noopener noreferrer"
       class="btn-outline px-8 py-5" translate>{{ "Banner.ActionBtn" }}</a>
   </div>
