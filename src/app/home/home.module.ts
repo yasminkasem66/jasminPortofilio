@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgOptimizedImage } from '@angular/common';
 
 import { HomeRoutingModule } from './home-routing.module';
 import { BannerComponent } from './banner/banner.component';
@@ -33,6 +33,7 @@ export function createTranslateLoader(http: HttpClient) {
   ],
   imports: [
     CommonModule,
+    NgOptimizedImage,
     HomeRoutingModule,
     CarouselModule,
     RevealDirective,

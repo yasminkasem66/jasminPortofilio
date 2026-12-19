@@ -12,11 +12,11 @@
                     [ngClass]="even ? 'lg:col-start-1 lg:col-end-8' : 'lg:col-start-6 lg:col-end-13'">
                     <div class="overflow-hidden rounded-md border border-line bg-surface shadow-card transition-shadow duration-300 group-hover:shadow-card-hover">
                         <owl-carousel-o [options]="customOptions" class="project-carousel block">
-                            @for (img of project.imgs; track img; let n = $index) {
+                            @for (img of project.imgs; track img.src; let n = $index) {
                                 <ng-template carouselSlide [id]="project.Title + '-' + n">
-                                    <div class="aspect-[16/10] w-full overflow-hidden bg-surface-2">
-                                        <img class="block h-full w-full object-cover object-top" [src]="img"
-                                            [alt]="project.Title + ' screenshot ' + (n + 1)" loading="lazy" />
+                                    <div class="relative aspect-[16/10] w-full overflow-hidden bg-surface-2">
+                                        <img class="object-cover object-top" [ngSrc]="img.src" [alt]="img.alt" fill
+                                            sizes="(min-width: 1024px) 50vw, 100vw" />
                                     </div>
                                 </ng-template>
                             }
@@ -27,8 +27,10 @@
                 <!-- Details -->
                 <div class="relative z-10 lg:row-start-1"
                     [ngClass]="even ? 'lg:col-start-7 lg:col-end-13 lg:text-end' : 'lg:col-start-1 lg:col-end-7 lg:text-start'">
-                    <p class="mb-1.5 font-code text-[13px] text-accent">{{ 'FeatureProjects.Label' | translate }}</p>
-                    <h4 class="mb-5 font-main text-[clamp(1.5rem,4vw,1.75rem)] font-semibold leading-tight text-heading">
+                    <p class="mb-1.5 font-code text-[13px] text-accent">
+                        {{ 'FeatureProjects.Label' | translate }}<span class="text-body"> · {{ project.Year }}</span>
+                    </p>
+                    <h4 class="font-main text-[clamp(1.5rem,4vw,1.75rem)] font-semibold leading-tight text-heading">
                         @if (project.demoLink || project.ghLink) {
                             <a [href]="project.demoLink || project.ghLink" target="_blank" rel="noopener noreferrer"
                                 class="transition-colors hover:text-accent">{{ project.Title }}</a>
@@ -36,9 +38,20 @@
                             {{ project.Title }}
                         }
                     </h4>
+                    <p class="mb-5 mt-1 text-sm text-body">{{ project.Role }}</p>
 
-                    <div class="rounded-md border border-line bg-surface p-6 text-[17px] leading-relaxed text-strong shadow-card dark:border-transparent">
+                    <div class="rounded-md border border-line bg-surface p-6 text-start text-[17px] leading-relaxed text-strong shadow-card dark:border-transparent">
                         <p [innerHTML]="project.Description"></p>
+                        @if (project.Features?.length) {
+                            <ul class="arrow-list mt-4 space-y-1.5 text-[15px] text-body">
+                                @for (feature of project.Features; track $index) {
+                                    <li>{{ feature }}</li>
+                                }
+                            </ul>
+                        }
+                        @if (project.Note) {
+                            <p class="mt-4 font-code text-[12px] text-accent">{{ project.Note }}</p>
+                        }
                     </div>
 
                     <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-code text-[13px] text-body"
@@ -49,7 +62,17 @@
                     </ul>
 
                     <div class="-ms-2 mt-3 flex items-center gap-1" [ngClass]="even ? 'lg:justify-end lg:-me-2' : ''">
-                        @if (project.ghLink) {
+                        @if (project.ghBackendLink) {
+                            <!-- two repos: label each icon so they can be told apart -->
+                            <a [href]="project.ghLink" target="_blank" rel="noopener noreferrer"
+                                class="icon-link gap-1.5 font-code text-[12px]">
+                                <app-icon name="github" [size]="20" />{{ 'FeatureProjects.Frontend' | translate }}
+                            </a>
+                            <a [href]="project.ghBackendLink" target="_blank" rel="noopener noreferrer"
+                                class="icon-link gap-1.5 font-code text-[12px]">
+                                <app-icon name="github" [size]="20" />{{ 'FeatureProjects.Backend' | translate }}
+                            </a>
+                        } @else if (project.ghLink) {
                             <a [href]="project.ghLink" target="_blank" rel="noopener noreferrer" class="icon-link"
                                 [attr.aria-label]="project.Title + ' on GitHub'">
                                 <app-icon name="github" [size]="20" />
@@ -62,6 +85,53 @@
                             </a>
                         }
                     </div>
+                </div>
+            </li>
+        }
+    </ul>
+
+    <!-- Smaller / earlier work -->
+    <h4 class="mb-8 mt-28 text-center font-main text-[clamp(1.25rem,3vw,1.5rem)] font-semibold text-heading" appReveal>
+        {{ 'FeatureProjects.OtherTitle' | translate }}
+    </h4>
+    <ul class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        @for (project of 'FeatureProjects.Other' | translate; track project.Title) {
+            <li appReveal
+                class="group flex flex-col overflow-hidden rounded-md border border-line bg-surface shadow-card transition duration-300 ease-smooth hover:-translate-y-1 hover:shadow-card-hover dark:border-transparent">
+                @if (project.img) {
+                    <div class="relative aspect-[16/9] overflow-hidden bg-surface-2">
+                        <img class="object-cover object-top" [ngSrc]="project.img.src" [alt]="project.img.alt" fill
+                            sizes="(min-width: 640px) 50vw, 100vw" />
+                    </div>
+                }
+                <div class="flex flex-1 flex-col p-6">
+                    <div class="mb-2 flex items-start justify-between gap-3">
+                        <h5 class="font-main text-lg font-semibold leading-snug text-heading">
+                            <a [href]="project.demoLink || project.ghLink" target="_blank" rel="noopener noreferrer"
+                                class="transition-colors group-hover:text-accent">{{ project.Title }}</a>
+                        </h5>
+                        <div class="-me-2 -mt-1 flex shrink-0 items-center">
+                            @if (project.ghLink) {
+                                <a [href]="project.ghLink" target="_blank" rel="noopener noreferrer" class="icon-link"
+                                    [attr.aria-label]="project.Title + ' on GitHub'">
+                                    <app-icon name="github" [size]="18" />
+                                </a>
+                            }
+                            @if (project.demoLink) {
+                                <a [href]="project.demoLink" target="_blank" rel="noopener noreferrer" class="icon-link"
+                                    [attr.aria-label]="project.Title + ' live demo'">
+                                    <app-icon name="external" [size]="19" />
+                                </a>
+                            }
+                        </div>
+                    </div>
+                    <p class="mb-5 flex-1 text-[15px] leading-relaxed text-body">{{ project.Description }}</p>
+                    <ul class="flex flex-wrap gap-x-4 gap-y-1 font-code text-[12px] text-body">
+                        <li class="text-accent">{{ project.Year }}</li>
+                        @for (technology of project.Technologies; track $index) {
+                            <li class="whitespace-nowrap">{{ technology }}</li>
+                        }
+                    </ul>
                 </div>
             </li>
         }

@@ -13,32 +13,53 @@
     "Banner.Pretitle": "Hello! My name is",
     "Banner.name": "Yasmin Kasem",
     "Banner.job": "Frontend Developer",
-    "Banner.Description": "I have <span class='underline'>3 years of experience</span> developing systems, interfaces, and technological solutions to make the web a better place. I am dedicated to writing and refactoring clean, reusable, and scalable code in <span class='underline'>Angular</span> and sometimes in <span class='underline'>React</span>, <span class='underline'>next</span> applying good practices and development standards.",
+    "Banner.Description": "I have <span class='underline'>5 years of experience</span> developing systems, interfaces, and technological solutions to make the web a better place. I am dedicated to writing and refactoring clean, reusable, and scalable code in <span class='underline'>Angular</span> and sometimes in <span class='underline'>React</span>, <span class='underline'>Next.js</span> applying good practices and development standards.",
     "Banner.ActionBtn": "Get in touch",
     "AboutMe.Title": "About me",
     "AboutMe.Paragraphs": [
-        "In my <span class='underline'>3 years as a developer</span>, I seek to train every day. I have worked writing <span class='underline'>SEO</span>, <span class='underline'>performing continuous integration</span>, and covering backend developer roles with <span class='underline'>Node and Mongo</span>. I have led teams having empathy, exercising motivation to partners, and setting plans and goals together.",
+        "In my <span class='underline'>5 years as a developer</span>, I seek to train every day. I have worked writing <span class='underline'>SEO</span>, <span class='underline'>performing continuous integration</span>, and covering backend developer roles with <span class='underline'>Node and Mongo</span>. I have led teams having empathy, exercising motivation to partners, and setting plans and goals together.",
         "My skills also include implementing system improvements, optimizing sites, standardizing patterns, and suggesting and executing ideas that add value to the project I'm working on.",
         "Some of the technologies that I have trained and worked on include (but are not limited to):"
     ],
     "AboutMe.Skills": [
         "Angular",
+        "TypeScript",
         "RxJS",
+        "JavaScript",
+        ".NET",
+        "C#",
         "HTML",
         "CSS",
-        "Express",
-        "Node",
         "Tailwind",
         "Angular Material",
         "Primeng",
-        "Docker"
+        "Node",
+        "Express",
+        "Docker",
+        "Claude AI"
     ],
     "Experience.Title": "Experience",
     "Experience.Jobs": [
         {
+            "Tab": "Link Development",
+            "Title": "Frontend Developer",
+            "Date": "December 2023 - Present",
+            "Description": [
+                "Develop and maintain large-scale, bilingual (English/Arabic) Angular web applications for enterprise clients.",
+                "Build reusable components and shared modules to keep the UI consistent across projects.",
+                "Implement responsive, accessible, RTL-ready interfaces from UI/UX designs.",
+                "Integrate RESTful APIs and manage application state with RxJS.",
+                "Build backend services and REST APIs with .NET (C#, ASP.NET Core) alongside the Angular frontends.",
+                "Improve performance with lazy loading, code splitting and bundle optimization.",
+                "Upgrade and maintain existing Angular applications on recent framework versions.",
+                "Use Claude as an AI coding assistant to speed up feature work, refactoring, code reviews and framework upgrades.",
+                "Collaborate with designers, backend developers, QA and stakeholders in an Agile team."
+            ]
+        },
+        {
             "Tab": "Luftborn",
             "Title": "Frontend developer",
-            "Date": "March 2023 - Present",
+            "Date": "March 2023 - November 2023",
             "Description": [
                 "Implementation of continuous integration and daily backups.",
                 "Creation and maintenance of a second Monitoring Platform Done in Angular, Angular Material, Primeng, RxJS, Sass, Tailwind.",
@@ -92,69 +113,175 @@
     ],
     "FeatureProjects.Title": "My projects",
     "FeatureProjects.Label": "Featured Project",
+    "FeatureProjects.Frontend": "Frontend",
+    "FeatureProjects.Backend": "Backend",
     "FeatureProjects.Projects": [
         {
-            "Title": "Dashboard",
-            "Description": "Our innovative Dashboard Application offers a <span class='underline'> seamless experience </span> for <span class='underline'>managing </span> and <span class='underline'> visualizing data</span>. It features secure login and sign-up pages, using an authentication guard to ensure only authorized users can access specific pages.The customizable dashboard provides real-time data updates. Users can easily manage posts and cards, with options to add, edit, delete, and filter content. A visual editor enhances the creation and modification process.Powerful filtering and sorting options help users organize information effectively. Ideal for businesses, professionals, and developers, this app combines functionality, security, and user-friendliness for data visualization, reporting, and management.",
+            "Title": "Delta News Portal",
+            "Year": "2026",
+            "Role": "Solo project · full stack",
+            "Description": "A bilingual news website built on <span class='underline'>headless Umbraco 18</span> and <span class='underline'>Angular 22</span>. Editors manage articles, categories, menus and pages in the Umbraco backoffice, and the Angular site reads everything through the Content Delivery API.",
+            "Features": [
+                "Home page with featured and latest news, a news list with category filter and tag search, and article pages with photo galleries",
+                "English and Arabic with a full right-to-left layout, using the CMS's own translations",
+                "Header, footer, About Us and Contact Us pages driven by the CMS, plus a custom .NET API that stores contact messages",
+                "Content types and starter content are created in code, so the whole site rebuilds from a fresh clone"
+            ],
             "imgs": [
-                 "/assets/images/projects/dashboard/dashboard1.png",
-                "/assets/images/projects/dashboard/dashboard2.png",
-                "/assets/images/projects/dashboard/dashboard3.png",
-                "/assets/images/projects/dashboard/dashboard4.png",
-                "/assets/images/projects/dashboard/dashboard5.png"
+                {
+                    "src": "/assets/images/projects/news/news1.webp",
+                    "alt": "Delta News home page with featured technology, sports and business articles"
+                },
+                {
+                    "src": "/assets/images/projects/news/news2.webp",
+                    "alt": "News list page with tag search and category filters above the featured articles"
+                },
+                {
+                    "src": "/assets/images/projects/news/news3.webp",
+                    "alt": "Article page with category, title, author, date and a large photo"
+                },
+                {
+                    "src": "/assets/images/projects/news/news4.webp",
+                    "alt": "Contact Us page with newsroom details and a message form"
+                },
+                {
+                    "src": "/assets/images/projects/news/news5.webp",
+                    "alt": "Delta News home page in Arabic with the layout mirrored right to left"
+                }
             ],
             "Technologies": [
-                "HTML",
-                "CSS",
-                "JavaScript",
-                "Angular",
-                "SASS",
-                "Tailwind",
-                "RxJS"
+                "Angular 22",
+                "Tailwind CSS",
+                "Transloco",
+                "Umbraco 18",
+                ".NET 10",
+                "C#"
             ],
-              "ghLink": "https://github.com/yasminkasem66/dashboardKami",
-              "demoLink": "https://dashboard-kami-yasminkasem66s-projects.vercel.app/login"
+            "ghLink": "https://github.com/yasminkasem66/news",
+            "ghBackendLink": "https://github.com/yasminkasem66/umbraco"
         },
         {
-            "Title": "Real State",
-            "Description": "The Real Estate is a static page created with  <span class='underline'> HTML </span>,  <span class='underline'> CSS, and Bootstrap</span>, provides a sleek and responsive interface for users . Users can view property information, including images, descriptions, and prices, The design features an accessible navigation bar, a <span class='underline'> responsive layout </span> that adapts to any device, and a footer with quick links, social media icons, and contact information.",
+            "Title": "Personal Portfolio",
+            "Year": "2023 – 2026",
+            "Role": "Solo project · design & development",
+            "Description": "The site you're on. A bilingual portfolio I designed, built and keep up to date. I migrated it step by step from <span class='underline'>Angular 16 to 20</span> and replaced the animations package with plain CSS to keep the bundle under budget.",
+            "Features": [
+                "English and Arabic with a full right-to-left layout",
+                "Dark and light themes, remembered per visitor",
+                "Accessible tabs, keyboard navigation and reduced-motion support",
+                "Lazy-loaded sections and a production bundle under 500 kB"
+            ],
             "imgs": [
-                "/assets/images/projects/realState/realState1.png",
-                "/assets/images/projects/realState/realState2.png",
-                "/assets/images/projects/realState/realState3.png",
-                "/assets/images/projects/realState/realState4.png",
-                "/assets/images/projects/realState/realState5.png",
-                "/assets/images/projects/realState/realState6.png",
-                "/assets/images/projects/realState/realState7.png"
+                {
+                    "src": "/assets/images/projects/portfolio/portfolio1.webp",
+                    "alt": "Portfolio hero section in dark mode with name, title and a Get in touch button"
+                },
+                {
+                    "src": "/assets/images/projects/portfolio/portfolio2.webp",
+                    "alt": "Experience section with company tabs and the Link Development role selected"
+                },
+                {
+                    "src": "/assets/images/projects/portfolio/portfolio3.webp",
+                    "alt": "Portfolio hero section in light mode"
+                },
+                {
+                    "src": "/assets/images/projects/portfolio/portfolio4.webp",
+                    "alt": "Portfolio in Arabic with the layout mirrored right to left"
+                }
             ],
             "Technologies": [
-                "html",
-                "css",
-                "Bootstrap",
+                "Angular 20",
+                "TypeScript",
+                "RxJS",
+                "Tailwind CSS",
+                "ngx-translate"
+            ],
+            "ghLink": "https://github.com/yasminkasem66/jasminPortofilio",
+            "demoLink": "https://jasmin-portofilio.vercel.app"
+        },
+        {
+            "Title": "Kami Dashboard",
+            "Year": "2024",
+            "Role": "Solo project",
+            "Description": "An admin dashboard for managing posts, photos and albums from a REST API. Built with <span class='underline'>Angular 18 standalone components</span> and server-side rendering, on top of a small library of reusable UI components.",
+            "Features": [
+                "Login and sign-up, with a route guard protecting the dashboard",
+                "Create, edit, delete, search and filter posts",
+                "Reusable table, pagination, search and modal components",
+                "An HTTP interceptor that drives a global loading indicator"
+            ],
+            "Note": "The demo login is pre-filled. Just press “Get started”.",
+            "imgs": [
+                {
+                    "src": "/assets/images/projects/dashboard/dashboard2.webp",
+                    "alt": "Dashboard overview with post, photo and album counts and the latest posts and photos"
+                },
+                {
+                    "src": "/assets/images/projects/dashboard/dashboard3.webp",
+                    "alt": "Posts page with a searchable table and edit and delete actions"
+                },
+                {
+                    "src": "/assets/images/projects/dashboard/dashboard4.webp",
+                    "alt": "Photos page showing photo cards in a grid with a search bar"
+                },
+                {
+                    "src": "/assets/images/projects/dashboard/dashboard5.webp",
+                    "alt": "Log out confirmation dialog over the albums page"
+                },
+                {
+                    "src": "/assets/images/projects/dashboard/dashboard1.webp",
+                    "alt": "Login page with email and password fields"
+                }
+            ],
+            "Technologies": [
+                "Angular 18",
+                "TypeScript",
+                "RxJS",
+                "SSR",
+                "Tailwind CSS",
+                "Sass"
+            ],
+            "ghLink": "https://github.com/yasminkasem66/dashboardKami",
+            "demoLink": "https://dashboard-kami-yasminkasem66s-projects.vercel.app/login"
+        }
+    ],
+    "Contact.Pretitle": "What’s Next",
+    "Contact.Title": "Get in touch!",
+    "Contact.Content": "I will be happy to receive your contact if you want to talk about new opportunities. Write me, and I will reply as soon as I see your message.",
+    "Contact.Btn": "Say Hello",
+    "FeatureProjects.OtherTitle": "Other noteworthy projects",
+    "FeatureProjects.Other": [
+        {
+            "Title": "Buildy · Real Estate",
+            "Year": "2022",
+            "Description": "A real estate landing page built from a PSD design, with property listings, search filters and testimonials. I customized Bootstrap’s Sass variables to match the brand colors.",
+            "img": {
+                "src": "/assets/images/projects/realState/realState1.webp",
+                "alt": "Buildy real estate landing page hero in purple with a house video thumbnail"
+            },
+            "Technologies": [
+                "HTML",
+                "Sass",
+                "Bootstrap 5",
                 "JavaScript"
             ],
             "ghLink": "https://github.com/yasminkasem66/RealState-psd",
             "demoLink": "https://yasminkasem66.github.io/RealState-psd/"
         },
         {
-            "Title": "Investor PSD",
-            "Description": "The Investor is a static page created with  <span class='underline'> HTML </span>,  <span class='underline'> CSS</span>, provides a sleek and responsive interface for users. The design features an accessible navigation bar, a <span class='underline'> responsive layout </span> that adapts to any device.",
-            "imgs": [
-                "/assets/images/projects/investor/investor1.png",
-                "/assets/images/projects/investor/investor2.png",
-                "/assets/images/projects/investor/investor3.png"
-            ],
+            "Title": "Smart Investor",
+            "Year": "2022",
+            "Description": "A content-heavy investment news homepage built from a PSD design with plain HTML and CSS.",
+            "img": {
+                "src": "/assets/images/projects/investor/investor1.webp",
+                "alt": "Smart Investor homepage with news headlines, stock lists and sidebars"
+            },
             "Technologies": [
-                "html",
-                "css"
+                "HTML",
+                "CSS"
             ],
             "ghLink": "https://github.com/yasminkasem66/smart-investorPSD",
-            "demoLink": "https://yasminkasem66.github.io/smart-investorPSD/#"
+            "demoLink": "https://yasminkasem66.github.io/smart-investorPSD/"
         }
-  
-    ],
-    "Contact.Pretitle": "What’s Next",
-    "Contact.Title": "Get in touch!",
-    "Contact.Content": "I will be happy to receive your contact if you want to talk about new opportunities. Write me, and I will reply as soon as I see your message. Simple one-page design that features a profile letter with basic information about a person.",
-    "Contact.Btn": "Say Hello"
+    ]
 }

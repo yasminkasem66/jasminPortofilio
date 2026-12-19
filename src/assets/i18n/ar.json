@@ -12,33 +12,54 @@
   "English": "English",
   "Banner.Pretitle": "مرحبًا! اسمي",
   "Banner.name": "ياسمين قاسم",
-  "Banner.job": "مطور واجهة أمامي",
-  "Banner.Description": "لدي خبرة <span class='underline'>3 سنوات</span> في تطوير الأنظمة والواجهات وحلول التكنولوجيا لجعل الويب مكانًا أفضل. أنا ملتزمة بكتابة وإعادة هيكلة الشفرة بطريقة نظيفة وقابلة لإعادة الاستخدام والتوسع في <span class='underline'>Angular</span>، وأحيانًا في <span class='underline'>React</span> و <span class='underline'>Next.js</span> باستخدام أفضل الممارسات ومعايير التطوير.",
+  "Banner.job": "مطورة واجهات أمامية",
+  "Banner.Description": "لدي خبرة <span class='underline'>5 سنوات</span> في تطوير الأنظمة والواجهات وحلول التكنولوجيا لجعل الويب مكانًا أفضل. أنا ملتزمة بكتابة وإعادة هيكلة الشفرة بطريقة نظيفة وقابلة لإعادة الاستخدام والتوسع في <span class='underline'>Angular</span>، وأحيانًا في <span class='underline'>React</span> و <span class='underline'>Next.js</span> باستخدام أفضل الممارسات ومعايير التطوير.",
   "Banner.ActionBtn": "تواصل معي",
   "AboutMe.Title": "عني",
-"AboutMe.Paragraphs": [
-    "في خبرتي كمطورة لمدة <span class='underline'>3 سنوات</span>، أسعى للتدريب يوميًا. لقد عملت على كتابة <span class='underline'>SEO</span>، وأجريت تكاملًا مستمرًا، وشغلت دور مطور الخادم باستخدام <span class='underline'>Node و Mongo</span>. قدمت القيادة للفرق من خلال توجيه الفريق، ممارسة التحفيز للزملاء، ووضع الخطط والأهداف بشكل مشترك.",
+  "AboutMe.Paragraphs": [
+    "في خبرتي كمطورة لمدة <span class='underline'>5 سنوات</span>، أسعى للتدريب يوميًا. لقد عملت على كتابة <span class='underline'>SEO</span>، وأجريت تكاملًا مستمرًا، وشغلت دور مطور الخادم باستخدام <span class='underline'>Node و Mongo</span>. قدمت القيادة للفرق من خلال توجيه الفريق، ممارسة التحفيز للزملاء، ووضع الخطط والأهداف بشكل مشترك.",
     "تشمل مهاراتي أيضًا تنفيذ تحسينات النظام، وتحسين المواقع، وتوحيد الأنماط، واقتراح وتنفيذ الأفكار التي تضيف قيمة للمشروع الذي أعمل عليه.",
     "بعض التقنيات التي تمرنت عليها وعملت بها تشمل (ولكن لا تقتصر على):"
   ],
   "AboutMe.Skills": [
     "Angular",
+    "TypeScript",
     "RxJS",
+    "JavaScript",
+    ".NET",
+    "C#",
     "HTML",
     "CSS",
-    "Express",
-    "Node",
     "Tailwind",
     "Angular Material",
     "Primeng",
-    "Docker"
+    "Node",
+    "Express",
+    "Docker",
+    "Claude AI"
   ],
   "Experience.Title": "الخبرة",
   "Experience.Jobs": [
     {
+      "Tab": "Link Development",
+      "Title": "مطورة واجهات أمامية",
+      "Date": "ديسمبر 2023 - الحاضر",
+      "Description": [
+        "تطوير وصيانة تطبيقات ويب كبيرة ثنائية اللغة (العربية/الإنجليزية) باستخدام Angular لعملاء من الشركات.",
+        "بناء مكونات ووحدات مشتركة قابلة لإعادة الاستخدام للحفاظ على اتساق الواجهة عبر المشاريع.",
+        "تنفيذ واجهات متجاوبة وسهلة الوصول وتدعم الاتجاه من اليمين إلى اليسار بناءً على تصاميم UI/UX.",
+        "ربط واجهات RESTful وإدارة حالة التطبيق باستخدام RxJS.",
+        "بناء خدمات خلفية وواجهات REST باستخدام .NET (C# و ASP.NET Core) إلى جانب واجهات Angular.",
+        "تحسين الأداء من خلال التحميل الكسول وتقسيم الشفرة وتحسين حجم الحزم.",
+        "ترقية وصيانة تطبيقات Angular الحالية إلى أحدث إصدارات الإطار.",
+        "استخدام Claude كمساعد برمجة بالذكاء الاصطناعي لتسريع تطوير الميزات وإعادة الهيكلة ومراجعة الشفرة وترقية الأطر.",
+        "التعاون مع المصممين ومطوري الخلفية وفريق الجودة وأصحاب المصلحة ضمن فريق Agile."
+      ]
+    },
+    {
       "Tab": "Luftborn",
-      "Title": "مطور واجهة مستخدم أمامية",
-      "Date": "مارس 2023 - الحاضر",
+      "Title": "مطورة واجهات أمامية",
+      "Date": "مارس 2023 - نوفمبر 2023",
       "Description": [
         "تنفيذ التكامل المستمر ونسخ احتياطي يومي.",
         "إنشاء وصيانة منصة رصد ثانوية بواسطة Angular، Angular Material، Primeng، RxJS، Sass، Tailwind.",
@@ -53,7 +74,7 @@
     },
     {
       "Tab": "VictoryLink",
-      "Title": "مطور واجهة مستخدم أمامية",
+      "Title": "مطورة واجهات أمامية",
       "Date": "يناير 2022 - فبراير 2023",
       "Description": [
         "بناء رمز قابل لإعادة الاستخدام ومكتبات للاستخدام المستقبلي.",
@@ -92,68 +113,175 @@
   ],
   "FeatureProjects.Title": "مشاريعي",
   "FeatureProjects.Label": "مشروع مميز",
+  "FeatureProjects.Frontend": "الواجهة الأمامية",
+  "FeatureProjects.Backend": "الواجهة الخلفية",
   "FeatureProjects.Projects": [
     {
-      "Title": "لوحة التحكم",
-      "Description": "تطبيقنا الابتكاري للوحة التحكم يوفر تجربة سلسة لإدارة وتصور البيانات. يتميز بصفحات تسجيل الدخول والتسجيل الآمنة، مع استخدام حارس المصادقة لضمان أن يمكن للمستخدمين المعتمدين فقط الوصول إلى صفحات معينة. اللوحة قابلة للتخصيص توفر تحديثات البيانات في الوقت الحقيقي. يمكن للمستخدمين إدارة المشاركات والبطاقات بسهولة، مع خيارات لإضافة وتحرير وحذف وتصفية المحتوى. يعزز المحرر البصري عملية الإنشاء والتعديل. خيارات التصفية والفرز القوية تساعد المستخدمين على تنظيم المعلومات بشكل فعال. مثالي للأعمال والمحترفين والمطورين، يجمع هذا التطبيق بين الوظائف والأمان وسهولة الاستخدام لتصور البيانات وتقاريرها وإدارتها.",
+      "Title": "بوابة أخبار الدلتا",
+      "Year": "2026",
+      "Role": "مشروع فردي · تطوير متكامل",
+      "Description": "موقع إخباري ثنائي اللغة مبني على <span class='underline'>Umbraco 18 كنظام إدارة محتوى منفصل (Headless)</span> و<span class='underline'>Angular 22</span>. يدير المحررون المقالات والأقسام والقوائم والصفحات من لوحة تحكم Umbraco، ويقرأ موقع Angular كل المحتوى عبر Content Delivery API.",
+      "Features": [
+        "صفحة رئيسية بالأخبار المميزة وأحدث الأخبار، وقائمة أخبار مع تصفية حسب القسم وبحث بالوسوم، وصفحات مقالات مع معرض صور",
+        "دعم العربية والإنجليزية مع تخطيط كامل من اليمين إلى اليسار، باستخدام ترجمات نظام إدارة المحتوى نفسه",
+        "رأس وتذييل وصفحتا «من نحن» و«اتصل بنا» يديرها نظام إدارة المحتوى، مع واجهة .NET مخصصة لحفظ رسائل التواصل",
+        "أنواع المحتوى والمحتوى المبدئي تُنشأ بالكود، فيُعاد بناء الموقع بالكامل من نسخة جديدة من المستودع"
+      ],
       "imgs": [
-        "/assets/images/projects/dashboard/dashboard1.png",
-        "/assets/images/projects/dashboard/dashboard2.png",
-        "/assets/images/projects/dashboard/dashboard3.png",
-        "/assets/images/projects/dashboard/dashboard4.png",
-        "/assets/images/projects/dashboard/dashboard5.png"
+        {
+          "src": "/assets/images/projects/news/news1.webp",
+          "alt": "الصفحة الرئيسية لأخبار الدلتا مع مقالات مميزة في التقنية والرياضة والأعمال"
+        },
+        {
+          "src": "/assets/images/projects/news/news2.webp",
+          "alt": "صفحة قائمة الأخبار مع البحث بالوسوم وتصفية الأقسام فوق المقالات المميزة"
+        },
+        {
+          "src": "/assets/images/projects/news/news3.webp",
+          "alt": "صفحة مقال مع القسم والعنوان والكاتب والتاريخ وصورة كبيرة"
+        },
+        {
+          "src": "/assets/images/projects/news/news4.webp",
+          "alt": "صفحة اتصل بنا مع بيانات غرفة الأخبار ونموذج إرسال رسالة"
+        },
+        {
+          "src": "/assets/images/projects/news/news5.webp",
+          "alt": "الصفحة الرئيسية لأخبار الدلتا بالعربية مع تخطيط من اليمين إلى اليسار"
+        }
       ],
       "Technologies": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Angular",
-        "SASS",
-        "Tailwind",
-        "RxJS"
+        "Angular 22",
+        "Tailwind CSS",
+        "Transloco",
+        "Umbraco 18",
+        ".NET 10",
+        "C#"
+      ],
+      "ghLink": "https://github.com/yasminkasem66/news",
+      "ghBackendLink": "https://github.com/yasminkasem66/umbraco"
+    },
+    {
+      "Title": "الموقع الشخصي",
+      "Year": "2023 – 2026",
+      "Role": "مشروع فردي · تصميم وتطوير",
+      "Description": "الموقع الذي تتصفحه الآن. موقع شخصي ثنائي اللغة صممته وبنيته وأحافظ على تحديثه. قمت بترقيته تدريجيًا من <span class='underline'>Angular 16 إلى 20</span>، واستبدلت حزمة الحركات بـ CSS للحفاظ على حجم الحزمة ضمن الحد المسموح.",
+      "Features": [
+        "دعم العربية والإنجليزية مع تخطيط كامل من اليمين إلى اليسار",
+        "وضعان داكن وفاتح يتم تذكرهما لكل زائر",
+        "تبويبات سهلة الوصول مع التنقل بلوحة المفاتيح ودعم تقليل الحركة",
+        "تحميل كسول للأقسام وحزمة إنتاج أقل من 500 كيلوبايت"
+      ],
+      "imgs": [
+        {
+          "src": "/assets/images/projects/portfolio/portfolio1.webp",
+          "alt": "القسم الرئيسي للموقع في الوضع الداكن مع الاسم والمسمى الوظيفي وزر التواصل"
+        },
+        {
+          "src": "/assets/images/projects/portfolio/portfolio2.webp",
+          "alt": "قسم الخبرة مع تبويبات الشركات واختيار Link Development"
+        },
+        {
+          "src": "/assets/images/projects/portfolio/portfolio3.webp",
+          "alt": "القسم الرئيسي للموقع في الوضع الفاتح"
+        },
+        {
+          "src": "/assets/images/projects/portfolio/portfolio4.webp",
+          "alt": "الموقع باللغة العربية بتخطيط من اليمين إلى اليسار"
+        }
+      ],
+      "Technologies": [
+        "Angular 20",
+        "TypeScript",
+        "RxJS",
+        "Tailwind CSS",
+        "ngx-translate"
+      ],
+      "ghLink": "https://github.com/yasminkasem66/jasminPortofilio",
+      "demoLink": "https://jasmin-portofilio.vercel.app"
+    },
+    {
+      "Title": "لوحة تحكم Kami",
+      "Year": "2024",
+      "Role": "مشروع فردي",
+      "Description": "لوحة تحكم لإدارة المنشورات والصور والألبومات من خلال واجهة REST. مبنية باستخدام <span class='underline'>مكونات Angular 18 المستقلة</span> مع العرض من جهة الخادم، وعلى مكتبة صغيرة من مكونات الواجهة القابلة لإعادة الاستخدام.",
+      "Features": [
+        "تسجيل الدخول وإنشاء حساب، مع حارس مسارات يحمي لوحة التحكم",
+        "إضافة المنشورات وتعديلها وحذفها والبحث فيها وتصفيتها",
+        "مكونات قابلة لإعادة الاستخدام للجداول والترقيم والبحث والنوافذ المنبثقة",
+        "معترض HTTP يتحكم في مؤشر تحميل عام"
+      ],
+      "Note": "بيانات الدخول في النسخة التجريبية معبأة مسبقًا، فقط اضغط “Get started”.",
+      "imgs": [
+        {
+          "src": "/assets/images/projects/dashboard/dashboard2.webp",
+          "alt": "نظرة عامة على لوحة التحكم مع أعداد المنشورات والصور والألبومات"
+        },
+        {
+          "src": "/assets/images/projects/dashboard/dashboard3.webp",
+          "alt": "صفحة المنشورات مع جدول قابل للبحث وأزرار التعديل والحذف"
+        },
+        {
+          "src": "/assets/images/projects/dashboard/dashboard4.webp",
+          "alt": "صفحة الصور تعرض بطاقات الصور في شبكة مع شريط بحث"
+        },
+        {
+          "src": "/assets/images/projects/dashboard/dashboard5.webp",
+          "alt": "نافذة تأكيد تسجيل الخروج فوق صفحة الألبومات"
+        },
+        {
+          "src": "/assets/images/projects/dashboard/dashboard1.webp",
+          "alt": "صفحة تسجيل الدخول مع حقلي البريد الإلكتروني وكلمة المرور"
+        }
+      ],
+      "Technologies": [
+        "Angular 18",
+        "TypeScript",
+        "RxJS",
+        "SSR",
+        "Tailwind CSS",
+        "Sass"
       ],
       "ghLink": "https://github.com/yasminkasem66/dashboardKami",
       "demoLink": "https://dashboard-kami-yasminkasem66s-projects.vercel.app/login"
-    },
+    }
+  ],
+  "Contact.Pretitle": "ماذا بعد",
+  "Contact.Title": "تواصل معي!",
+  "Contact.Content": "سأكون سعيدة بتواصلك إذا كنت ترغب في الحديث عن فرص جديدة. راسلني وسأرد فور رؤية رسالتك.",
+  "Contact.Btn": "قل مرحباً",
+  "FeatureProjects.OtherTitle": "مشاريع أخرى",
+  "FeatureProjects.Other": [
     {
-      "Title": "العقارات",
-      "Description": "صفحة العقارات هي صفحة ثابتة تم إنشاؤها باستخدام HTML، CSS، وBootstrap، توفر واجهة نظيفة ومستجيبة للمستخدمين. يمكن للمستخدمين عرض معلومات العقارات، بما في ذلك الصور والوصف والأسعار. يتميز التصميم بشريط تنقل سهل الوصول، وتخطيط استجابة يتكيف مع أي جهاز، وتذييل يحتوي على روابط سريعة وأيقونات وسائل التواصل الاجتماعي ومعلومات الاتصال.",
-      "imgs": [
-        "/assets/images/projects/realState/realState1.png",
-        "/assets/images/projects/realState/realState2.png",
-        "/assets/images/projects/realState/realState3.png",
-        "/assets/images/projects/realState/realState4.png",
-        "/assets/images/projects/realState/realState5.png",
-        "/assets/images/projects/realState/realState6.png",
-        "/assets/images/projects/realState/realState7.png"
-      ],
+      "Title": "Buildy · عقارات",
+      "Year": "2022",
+      "Description": "صفحة هبوط عقارية مبنية من تصميم PSD، تضم قوائم العقارات وفلاتر البحث وآراء العملاء. خصصت متغيرات Sass في Bootstrap لتطابق ألوان العلامة التجارية.",
+      "img": {
+        "src": "/assets/images/projects/realState/realState1.webp",
+        "alt": "القسم الرئيسي لصفحة Buildy العقارية باللون البنفسجي"
+      },
       "Technologies": [
         "HTML",
-        "CSS",
-        "Bootstrap",
+        "Sass",
+        "Bootstrap 5",
         "JavaScript"
       ],
       "ghLink": "https://github.com/yasminkasem66/RealState-psd",
       "demoLink": "https://yasminkasem66.github.io/RealState-psd/"
     },
     {
-      "Title": "المستثمر PSD",
-      "Description": "المستثمر هو صفحة ثابتة تم إنشاؤها باستخدام HTML وCSS، توفر واجهة نظيفة ومستجيبة للمستخدمين. يتميز التصميم بشريط تنقل سهل الوصول، وتخطيط استجابة يتكيف مع أي جهاز.",
-      "imgs": [
-        "/assets/images/projects/investor/investor1.png",
-        "/assets/images/projects/investor/investor2.png",
-        "/assets/images/projects/investor/investor3.png"
-      ],
+      "Title": "Smart Investor",
+      "Year": "2022",
+      "Description": "صفحة رئيسية لموقع أخبار استثمارية غني بالمحتوى، مبنية من تصميم PSD باستخدام HTML و CSS فقط.",
+      "img": {
+        "src": "/assets/images/projects/investor/investor1.webp",
+        "alt": "الصفحة الرئيسية لموقع Smart Investor مع العناوين الإخبارية وقوائم الأسهم"
+      },
       "Technologies": [
         "HTML",
         "CSS"
       ],
       "ghLink": "https://github.com/yasminkasem66/smart-investorPSD",
-      "demoLink": "https://yasminkasem66.github.io/smart-investorPSD/#"
+      "demoLink": "https://yasminkasem66.github.io/smart-investorPSD/"
     }
-  ],
-  "Contact.Pretitle": "ماذا بعد",
-  "Contact.Title": "تواصل معنا!",
-  "Contact.Content": "سأكون سعيدًا بتلقي اتصالك إذا كنت ترغب في التحدث عن فرص جديدة. اكتب لي، وسأرد بمجرد رؤيتي لرسالتك. تصميم صفحة واحدة بسيط يحتوي على رسالة تعريفية تتضمن معلومات أساسية حول الشخص.",
-  "Contact.Btn": "قل مرحباً"
+  ]
 }
